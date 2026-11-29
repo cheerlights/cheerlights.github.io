@@ -4,68 +4,119 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CheerLights on GitHub</title>
-  <meta name="description" content="Where to find CheerLights: the website, the API docs, the blog, Discord, the install page for ESP32 lights, and the code libraries.">
+  <meta name="description" content="CheerLights: lights all over the world share one color. Set up a light, read the live color in your code, and find every CheerLights project on GitHub.">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon-32.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/cheerlights/cheerlights-pixel-font@v1.0.0/dist/fonts/CheerLightsPixel-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
-    <a class="home" href="https://cheerlights.com">
-      <picture>
-        <source srcset="cheerlights-logo-dark.svg" media="(prefers-color-scheme: dark)">
-        <img src="cheerlights-logo.svg" alt="CheerLights" width="168" height="40">
-      </picture>
-    </a>
-  </header>
+  <div class="field" id="field">
+    <header>
+      <a class="brand pixel" href="https://cheerlights.com/">CheerLights</a>
+      <a href="https://github.com/cheerlights">github.com/cheerlights</a>
+    </header>
+    <div class="hero">
+      <h1 class="pixel">CheerLights</h1>
+      <p class="lead">Lights all over the world share one color. Anyone can change it, and every light follows.</p>
+      <p class="now" id="now" aria-live="polite">Finding the color right now&hellip;</p>
+      <div class="actions">
+        <a class="button primary" href="cheerlights-esp32/">Set up a light</a>
+        <a class="button" href="https://cheerlights.com/change/">Change the color</a>
+      </div>
+    </div>
+  </div>
+  <div class="eaves">
+    <p class="string pixel" id="string" aria-hidden="true"></p>
+    <p class="status" id="status">This page is the color itself, live from wss.cheerlights.com.</p>
+  </div>
 
   <main>
-    <h1>CheerLights</h1>
-    <p class="lead">Lights all over the world share one color. Anyone can change it, and every connected light follows.</p>
-    <p id="live" class="live" hidden><span id="live-swatch" class="swatch" aria-hidden="true"></span><span id="live-text"></span></p>
-
-    <section>
-      <h2>On cheerlights.com</h2>
-      <ul class="links">
-        <li><a href="https://cheerlights.com">CheerLights website</a><span>What CheerLights is, and the newest projects.</span></li>
-        <li><a href="https://cheerlights.com/learn/">Learn page and API</a><span>How to change the color, and how to read it from your own code.</span></li>
-        <li><a href="https://cheerlights.com/build/">Build a display</a><span>Guides for making a light that follows the color.</span></li>
-        <li><a href="https://cheerlights.com/blog/">Blog</a><span>Project write-ups, tutorials, and news.</span></li>
-        <li><a href="https://cheerlights.com/discord">Discord</a><span>Set the color, talk with other builders, and show what you made.</span></li>
-      </ul>
+    <section aria-labelledby="build">
+      <h2 id="build" class="pixel">Build a Light</h2>
+      <div class="feature">
+        <div>
+          <h3>Install the CheerLights firmware on an ESP32</h3>
+          <p>Plug in an ESP32 board with LEDs, or a LilyGO T-Display, and install from Chrome or Edge on a computer. The light follows the color over Wi-Fi on its own, or over Bluetooth from the CheerLights app for Android. Version <span data-version="esp32-firmware">0.9.0</span>.</p>
+        </div>
+        <a class="button primary" href="cheerlights-esp32/">Open the install page</a>
+      </div>
+      <div class="cards">
+        <div>
+          <h3><a href="https://github.com/cheerlights/cheerlights-home-assistant">Home Assistant</a></h3>
+          <p>The color as a sensor, your lights following it, and CheerLights lights as devices. Version <span data-version="home-assistant">0.3.0</span>.</p>
+        </div>
+        <div>
+          <h3><a href="https://github.com/cheerlights/WLED-ESP32-C3">WLED on the ESP32-C3</a></h3>
+          <p>Flash WLED onto an ESP32-C3 and point it at the CheerLights broker.</p>
+        </div>
+        <div>
+          <h3><a href="https://github.com/cheerlights/cheerlights-esp32">ESP32 firmware source</a></h3>
+          <p>The firmware, its Wi-Fi API and Bluetooth profile, and the board presets.</p>
+        </div>
+        <div>
+          <h3><a href="https://github.com/cheerlights/raspberry-pi-pico-w">Raspberry Pi Pico W</a></h3>
+          <p>MicroPython on a Pico W with a Pimoroni Galactic Unicorn.</p>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>Set up a light</h2>
-      <ul class="links">
-        <li><a href="cheerlights-esp32/">Install page</a><span>Install the firmware on an ESP32 board with LEDs or a LilyGO T-Display, from Chrome or Edge on a computer. The light gets the color over Wi-Fi on its own, or from the CheerLights app for Android over Bluetooth.</span></li>
-        <li><a href="https://github.com/cheerlights/cheerlights-esp32">Firmware source</a><span>The ESP32 firmware, its Wi-Fi API and Bluetooth profile, and the board presets.</span></li>
-      </ul>
+    <section aria-labelledby="read">
+      <h2 id="read" class="pixel">Read the Color</h2>
+      <p>Follow the color live on any web page, with no library. Paste this in, and the page turns the CheerLights color and changes with it:</p>
+      <div class="code">
+        <button type="button" data-copy="snippet">Copy</button>
+<pre id="snippet"><code>&lt;script&gt;
+  new EventSource("https://wss.cheerlights.com").onmessage = (e) =&gt;
+    (document.body.style.background = JSON.parse(e.data).hex);
+&lt;/script&gt;</code></pre>
+      </div>
+      <p><a href="https://cheerlights.github.io/cheerlights-live/">CheerLights Live</a> covers the WebSocket, a plain request, and examples for Node and Python. Or use a library for your language:</p>
+      <table>
+        <thead><tr><th scope="col">Language</th><th scope="col">Install</th><th scope="col">Version</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/cheerlights/cheerlights-python-package">Python</a></td><td><code>pip install cheerlights-api</code></td><td class="version" data-version="python">0.2.0</td></tr>
+          <tr><td><a href="https://github.com/cheerlights/cheerlights-rust-crate">Rust</a></td><td><code>cargo add cheerlights</code></td><td class="version" data-version="rust">0.1.2</td></tr>
+          <tr><td><a href="https://github.com/cheerlights/cheerlights-arduino-library">Arduino</a></td><td><code>CheerLights</code> in the Library Manager</td><td class="version" data-version="arduino">1.0.5</td></tr>
+          <tr><td><a href="https://github.com/cheerlights/cheerlights-matlab-package">MATLAB</a></td><td>The toolbox from the latest release</td><td class="version" data-version="matlab">1.0.0</td></tr>
+          <tr><td><a href="https://github.com/cheerlights/cheerlights-perl-module">Perl</a></td><td><code>cpanm CheerLights::API</code></td><td class="version" data-version="perl">1.01</td></tr>
+          <tr><td><a href="https://github.com/cheerlights/cheerlights-javascript">JavaScript</a></td><td>A <code>&lt;script&gt;</code> tag from jsDelivr</td><td class="version" data-version="javascript">1.0.0</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Devices and anything that speaks MQTT read the broker at <code>mqtt.cheerlights.com</code>, port 1883. Every feed and topic is on the <a href="https://cheerlights.com/learn/">Learn page</a>.</p>
     </section>
 
-    <section>
-      <h2>Code on GitHub</h2>
-      <ul class="links">
-        <li><a href="https://github.com/cheerlights/cheerlights-arduino-library">Arduino library</a><span>Fetch the latest color over Wi-Fi in an Arduino sketch.</span></li>
-        <li><a href="https://github.com/cheerlights/cheerlights-python-package">Python package</a><span>Read the live color, its history, and the palette. <code>pip install cheerlights-api</code></span></li>
-        <li><a href="https://github.com/cheerlights/cheerlights-matlab-package">MATLAB package</a><span>Read the live color, its history, and the palette in MATLAB.</span></li>
-        <li><a href="https://github.com/cheerlights/cheerlights-javascript-widgets">JavaScript widgets</a><span>Show the current color on a web page.</span></li>
-        <li><a href="https://github.com/cheerlights/cheerlights-mcp">MCP server</a><span>Let AI tools read the color through the Model Context Protocol.</span></li>
-        <li><a href="https://github.com/cheerlights/raspberry-pi-pico-w">Raspberry Pi Pico W</a><span>Connect a Pico W to CheerLights.</span></li>
-        <li><a href="https://github.com/cheerlights/cheerorbs">CheerOrbs</a><span>Build a DIY CheerLights display and learn the basics of IoT.</span></li>
-        <li><a href="https://github.com/cheerlights/cheerlights-terminal">CheerLights Terminal</a><span>The current color in ASCII art, in your terminal.</span></li>
+    <section aria-labelledby="ai">
+      <h2 id="ai" class="pixel">Ask an AI Assistant</h2>
+      <p>The CheerLights MCP server lets Claude and other assistants read the color, its history, and the CheerLights guides. Add it to Claude Code with:</p>
+      <div class="command">claude mcp add --transport http cheerlights https://cheerlights.com/mcp</div>
+      <p>To run it on your own computer instead, use <code>uvx cheerlights-mcp</code> (the <a href="https://github.com/cheerlights/cheerlights-mcp">cheerlights-mcp</a> package, version <span data-version="mcp">3.0.0</span>). Assistants that read the web can start from <a href="https://cheerlights.com/llms.txt">cheerlights.com/llms.txt</a>.</p>
+    </section>
+
+    <section aria-labelledby="more">
+      <h2 id="more" class="pixel">More to Play With</h2>
+      <ul class="more">
+        <li><a href="https://github.com/cheerlights/cheerlights-terminal">CheerLights Terminal</a> The color in your terminal, with a string of lights mode.</li>
+        <li><a href="https://github.com/cheerlights/cheerlights-pixel-font">CheerLights Pixel</a> Our own 5 by 7 font, the one on this page, for LED matrices and small screens.</li>
+        <li><a href="https://marketplace.elgato.com/product/cheerlights-92a7e529-1b18-40ac-baa9-64c13b6bf201">Stream Deck plugin</a> The color, Bubbles, and Aurora on Stream Deck keys.</li>
+        <li><a href="https://github.com/cheerlights/cheerlights-javascript-widgets">JavaScript widgets</a> The color on a web page, in a few styles.</li>
+        <li><a href="https://github.com/cheerlights/cheerlights-websocket-widgets">WebSocket widget</a> A full-page color over MQTT.</li>
+        <li><a href="https://github.com/cheerlights/cheerorbs">CheerOrb</a> A DIY display for learning the basics of IoT.</li>
       </ul>
-      <p class="small">Everything else is at <a href="https://github.com/cheerlights">github.com/cheerlights</a>.</p>
+      <p class="muted" style="margin-top: 16px">Everything else is at <a href="https://github.com/cheerlights">github.com/cheerlights</a>.</p>
     </section>
   </main>
 
-  <footer class="foot">
-    <p class="small">CheerLights has run since 2011. Source for this page: <a href="https://github.com/cheerlights/cheerlights.github.io">cheerlights/cheerlights.github.io</a>.</p>
+  <section class="change" aria-labelledby="change">
+    <h2 id="change" class="pixel">Change the Color</h2>
+    <p>Type <code>/cheerlights</code> on the <a href="https://cheerlights.com/discord">CheerLights Discord</a> and pick a color, or <a href="https://cheerlights.com/cheerlights-on-bluesky/">post on Bluesky</a> with #cheerlights and a color. This page, and every CheerLights light, changes with it.</p>
+  </section>
+
+  <footer>
+    <span class="pixel" aria-hidden="true"><span style="color:#ff0000">&#xE002;</span><span style="color:#008000">&#xE002;</span><span style="color:#0000ff">&#xE002;</span><span style="color:#00ffff">&#xE002;</span><span style="color:#ffffff">&#xE002;</span><span style="color:#fdf5e6">&#xE002;</span><span style="color:#800080">&#xE002;</span><span style="color:#ff00ff">&#xE002;</span><span style="color:#ffff00">&#xE002;</span><span style="color:#ffa500">&#xE002;</span><span style="color:#ffc0cb">&#xE002;</span></span>
+    <p>CheerLights has run since 2011. Learn more at <a href="https://cheerlights.com/">cheerlights.com</a>, and read the <a href="https://cheerlights.com/blog/">blog</a>. Set in <a href="https://github.com/cheerlights/cheerlights-pixel-font">CheerLights Pixel</a>. Source for this page: <a href="https://github.com/cheerlights/cheerlights.github.io">cheerlights/cheerlights.github.io</a>.</p>
   </footer>
 
-  <script type="module" src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
