@@ -88,7 +88,12 @@
 
     <section aria-labelledby="ai">
       <h2 id="ai" class="pixel">Ask an AI Assistant</h2>
-      <p>The CheerLights MCP server lets Claude and other assistants read the color, its history, and the CheerLights guides. Add it to Claude Code with:</p>
+      <p>Paste this into Claude Code, Codex, Cursor, or any assistant that can read a web page. It installs the CheerLights skill and MCP server after asking you, then helps you build:</p>
+      <div class="code">
+        <button type="button" data-copy="setup-prompt">Copy</button>
+<pre id="setup-prompt"><code>Fetch and follow the instructions to set me up for CheerLights from https://cheerlights.com/agent-setup/prompt.md</code></pre>
+      </div>
+      <p>The CheerLights MCP server lets Claude and other assistants read the color, its history, and the CheerLights guides. To add only the server to Claude Code:</p>
       <div class="command">claude mcp add --transport http cheerlights https://cheerlights.com/mcp</div>
       <p>To run it on your own computer instead, use <code>uvx cheerlights-mcp</code> (the <a href="https://github.com/cheerlights/cheerlights-mcp">cheerlights-mcp</a> package, version <span data-version="mcp">3.0.0</span>). Assistants that read the web can start from <a href="https://cheerlights.com/llms.txt">cheerlights.com/llms.txt</a>.</p>
     </section>
