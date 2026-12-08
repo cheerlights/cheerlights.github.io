@@ -3,7 +3,6 @@
 "use strict";
 (() => {
   const VERSION = "1.2.0";
-  const PREVIOUS = "1.1.0";  // glyphs added since this release are marked new
   const params = new URLSearchParams(location.search);
   const cdn = (v) => `https://cdn.jsdelivr.net/gh/cheerlights/cheerlights-pixel-font@v${v}/dist/`;
   const BASE = params.get("base") || cdn(VERSION);  // ?base= points a local preview at a local dist/ folder
@@ -35,9 +34,7 @@
     const json = await (await fetch(BASE + "cheerlights-pixel.json")).json();
     const byCode = new Map(json.glyphs.map((g) => [g.code, g]));
     const aliasTo = new Map(Object.entries(json.aliases || {}).map(([a, b]) => [Number(a), Number(b)]));
-    let previous = null;
-    try { previous = new Set((await (await fetch(cdn(PREVIOUS) + "cheerlights-pixel.json")).json()).glyphs.map((g) => g.code)); } catch { /* no marks */ }
-    return { json, byCode, aliasTo, ignored: new Set(json.ignored || []), previous };
+    return { json, byCode, aliasTo, ignored: new Set(json.ignored || []) };
   }
   const glyphFor = (cp) => font.byCode.get(cp) || font.byCode.get(font.aliasTo.get(cp));
 
@@ -252,18 +249,12 @@
     ["Latin Extended-B", "Romanian Ș, ș, Ț, and ț.", (c) => c >= 0x180 && c <= 0x24F],
     ["Punctuation and the Euro", "Dashes, quotes, bullets, and €.", (c) => c >= 0x2000 && c <= 0x212F],
   ];
-  const isNew = (g) => font.previous && !font.previous.has(g.code);
   function glyphs() {
     const total = font.json.glyphs.length;
-    const added = font.json.glyphs.filter(isNew).length;
-    $("glyph-summary").textContent = `All ${total} glyphs in CheerLights Pixel ${font.json.version}, lit as they show on an LED panel.` +
-      (added === 1 ? ` The one added since ${PREVIOUS} is marked new.` : added ? ` The ${added} added since ${PREVIOUS} are marked new.` : "") + " Click one to add it to Try It above.";
-    if (added) $("glyph-new-label").textContent = added === 1 ? `Only the one new in ${font.json.version}` : `Only the ${added} new in ${font.json.version}`;
-    else $("glyph-new").parentElement.hidden = true;
+    $("glyph-summary").textContent = `All ${total} glyphs in CheerLights Pixel ${font.json.version}, lit as they show on an LED panel. Click one to add it to Try It above.`;
     const render = () => {
       const q = $("glyph-find").value.trim().toLowerCase();
-      const onlyNew = $("glyph-new").checked;
-      const pick = (g) => (!onlyNew || isNew(g)) && (!q || g.name.toLowerCase().includes(q) || hex4(g.code).toLowerCase().includes(q) || g.char === q);
+      const pick = (g) => !q || g.name.toLowerCase().includes(q) || hex4(g.code).toLowerCase().includes(q) || g.char === q;
       let shown = 0;
       $("glyph-blocks").innerHTML = BLOCKS.map(([title, note, test]) => {
         const all = font.json.glyphs.filter((g) => test(g.code));
@@ -271,20 +262,19 @@
         shown += vis.length;
         if (!vis.length) return "";
         return `<div class="block"><h3 class="pixel">${title}</h3><p>${note} ${all.length} glyphs.</p><div class="grid">` +
-          vis.map((g) => `<button type="button" class="glyph${isNew(g) ? " new" : ""}" data-cp="${g.code}">${isNew(g) ? '<span class="tag">new</span>' : ""}` +
+          vis.map((g) => `<button type="button" class="glyph" data-cp="${g.code}">` +
             `<canvas aria-hidden="true"></canvas><span class="cp">${hex4(g.code)}</span><span class="nm"></span></button>`).join("") + "</div></div>";
       }).join("") || '<p class="loading">No glyph matches that.</p>';
       for (const btn of $("glyph-blocks").querySelectorAll(".glyph")) {
         const g = font.byCode.get(Number(btn.dataset.cp));
         btn.querySelector(".nm").textContent = isPrivate(g.code) ? g.name : `${g.char} ${g.name}`;
-        btn.setAttribute("aria-label", `${g.name}, ${hex4(g.code)}${isNew(g) ? ", new" : ""}`);
+        btn.setAttribute("aria-label", `${g.name}, ${hex4(g.code)}`);
       }
       paintGlyphs();
       $("glyph-count").textContent = `${shown} of ${total} shown`;
     };
     const paintGlyphs = () => $("glyph-blocks").querySelectorAll(".glyph").forEach((btn) => glyphCanvas(btn.querySelector("canvas"), Number(btn.dataset.cp), live.hex, 6));
     $("glyph-find").addEventListener("input", render);
-    $("glyph-new").addEventListener("change", render);
     $("glyph-blocks").addEventListener("click", (e) => {
       const btn = e.target.closest(".glyph"); if (!btn) return;
       const input = $("try-text");

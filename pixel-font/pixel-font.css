@@ -124,8 +124,6 @@ main > section > p { max-width: 64ch; color: var(--muted); margin: 0 0 24px; }
 /* Every glyph */
 .filters { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: 8px; }
 .filters input[type="search"] { height: 46px; width: min(340px, 100%); padding: 0 14px; font: 16px var(--text); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
-.check { display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--muted); }
-.check input { width: 20px; height: 20px; accent-color: var(--live); }
 .count { color: var(--muted); font-size: 15px; }
 .block h3 { margin: 32px 0 4px; font-size: 32px; line-height: 40px; }
 .block p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
@@ -135,8 +133,6 @@ main > section > p { max-width: 64ch; color: var(--muted); margin: 0 0 24px; }
   background: var(--surface); border: 1px solid transparent; border-radius: 10px; color: inherit; font: inherit; cursor: pointer;
 }
 .glyph:hover { border-color: var(--line); }
-.glyph.new { border-color: color-mix(in srgb, var(--live-led) 60%, transparent); }
-.glyph .tag { position: absolute; top: 6px; right: 8px; font-size: 11px; color: var(--live-led); }
 .glyph .cp { font: 12px var(--mono); color: var(--muted); }
 .glyph .nm { font-size: 13px; line-height: 1.2; text-align: center; overflow-wrap: break-word; max-width: 100%; }
 .loading { color: var(--muted); }
