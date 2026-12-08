@@ -2,8 +2,8 @@
 // The glyphs come from the font's own JSON on jsDelivr, pinned to a release, so the page draws exactly what boards draw.
 "use strict";
 (() => {
-  const VERSION = "1.1.0";
-  const PREVIOUS = "1.0.0";  // glyphs added since this release are marked new
+  const VERSION = "1.2.0";
+  const PREVIOUS = "1.1.0";  // glyphs added since this release are marked new
   const params = new URLSearchParams(location.search);
   const cdn = (v) => `https://cdn.jsdelivr.net/gh/cheerlights/cheerlights-pixel-font@v${v}/dist/`;
   const BASE = params.get("base") || cdn(VERSION);  // ?base= points a local preview at a local dist/ folder

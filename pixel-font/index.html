@@ -6,7 +6,8 @@
   <title>CheerLights Pixel: A Free 5 by 7 Pixel Font for LEDs</title>
   <meta name="description" content="CheerLights Pixel is a free 5 by 7 pixel font for LED matrices, small screens, and terminals, with accents and symbols. Type your own text, see it scroll on LED panels in the live CheerLights color, and browse every glyph.">
   <link rel="icon" href="../favicon.ico" sizes="any">
-  <link rel="icon" href="../favicon-32.png" type="image/png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="pixel-font.css">
 </head>
 <body>
@@ -122,7 +123,7 @@
         <button type="button" role="tab" id="tab-web" aria-controls="code-web" aria-selected="false" tabindex="-1">Web</button>
       </div>
       <div class="panel" role="tabpanel" id="code-c" aria-labelledby="tab-c">
-        <p>Copy <a href="https://github.com/cheerlights/cheerlights-pixel-font/blob/main/dist/c/cheerlights_pixel.h"><code>dist/c/cheerlights_pixel.h</code></a> next to your sketch, or with PlatformIO add <code class="version-pin">lib_deps = https://github.com/cheerlights/cheerlights-pixel-font.git#v1.1.0</code>. On AVR boards the glyphs stay in flash.</p>
+        <p>Copy <a href="https://github.com/cheerlights/cheerlights-pixel-font/blob/main/dist/c/cheerlights_pixel.h"><code>dist/c/cheerlights_pixel.h</code></a> next to your sketch, or with PlatformIO add <code class="version-pin">lib_deps = https://github.com/cheerlights/cheerlights-pixel-font.git#v1.2.0</code>. On AVR boards the glyphs stay in flash.</p>
         <div class="code"><button type="button" data-copy="src-c">Copy</button><pre id="src-c">// setPixel() and left come from your sketch.
 #include "cheerlights_pixel.h"
 
@@ -173,7 +174,7 @@ columns = font.columns("Hi")                         # one number per column, bi
         <p>Use the WOFF2 font at a multiple of 8 pixels so each font pixel fills whole screen pixels.</p>
         <div class="code"><button type="button" data-copy="src-web">Copy</button><pre id="src-web" class="version-css">@font-face {
   font-family: "CheerLights Pixel";
-  src: url("https://cdn.jsdelivr.net/gh/cheerlights/cheerlights-pixel-font@v1.1.0/dist/fonts/CheerLightsPixel-Regular.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/cheerlights/cheerlights-pixel-font@v1.2.0/dist/fonts/CheerLightsPixel-Regular.woff2") format("woff2");
 }
 .sign { font: 32px "CheerLights Pixel", monospace; -webkit-font-smoothing: none; }</pre></div>
         <p>For round LEDs, use <code>CheerLightsPixelLED-Regular.woff2</code>, as in the <a href="https://github.com/cheerlights/cheerlights-pixel-font/blob/main/examples/web/index.html">web example</a>.</p>
@@ -195,7 +196,7 @@ columns = font.columns("Hi")                         # one number per column, bi
 
   <footer>
     <p class="pixel string" id="footer-string" aria-hidden="true"></p>
-    <p>CheerLights Pixel <span class="font-version">1.1.0</span> is free under the <a href="https://github.com/cheerlights/cheerlights-pixel-font/blob/main/LICENSE">SIL Open Font License 1.1</a>. Get it on <a href="https://github.com/cheerlights/cheerlights-pixel-font">GitHub</a> and <a href="https://pypi.org/project/cheerlights-pixel-font/">PyPI</a>. Back to <a href="../">cheerlights.github.io</a>.</p>
+    <p>CheerLights Pixel <span class="font-version">1.2.0</span> is free under the <a href="https://github.com/cheerlights/cheerlights-pixel-font/blob/main/LICENSE">SIL Open Font License 1.1</a>. Get it on <a href="https://github.com/cheerlights/cheerlights-pixel-font">GitHub</a> and <a href="https://pypi.org/project/cheerlights-pixel-font/">PyPI</a>. Back to <a href="../">cheerlights.github.io</a>.</p>
   </footer>
 
   <script src="pixel-font.js"></script>
