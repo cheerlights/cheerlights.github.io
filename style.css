@@ -4,7 +4,7 @@
 /* CheerLights Pixel is drawn on an 8-pixel grid: sizes are multiples of 8px so every font pixel lands whole. */
 @font-face {
   font-family: "CheerLights Pixel";
-  src: url("https://cdn.jsdelivr.net/gh/cheerlights/cheerlights-pixel-font@v1.0.0/dist/fonts/CheerLightsPixel-Regular.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/cheerlights/cheerlights-pixel-font@v1.1.0/dist/fonts/CheerLightsPixel-Regular.woff2") format("woff2");
   font-display: block;
 }
 

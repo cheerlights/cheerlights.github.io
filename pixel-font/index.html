@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CheerLights Pixel: A Free 5 by 7 Pixel Font for LEDs</title>
+  <meta name="description" content="CheerLights Pixel is a free 5 by 7 pixel font for LED matrices, small screens, and terminals, with accents and symbols. Type your own text, see it scroll on LED panels in the live CheerLights color, and browse every glyph.">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../favicon-32.png" type="image/png">
+  <link rel="stylesheet" href="pixel-font.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand pixel" href="../">CheerLights</a>
+    <nav aria-label="On this page">
+      <a href="#try">Try It</a>
+      <a href="#demos">Demos</a>
+      <a href="#use">Use It</a>
+      <a href="#glyphs">Every Glyph</a>
+      <a href="https://github.com/cheerlights/cheerlights-pixel-font">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1 class="pixel">CheerLights Pixel</h1>
+    <p class="lead">A free 5 by 7 pixel font for LED matrices, small screens, and terminals. It has accents for names like Zoë and Łódź, and symbols for lights and seasons.</p>
+    <figure class="marquee-wrap">
+      <canvas id="hero-sign" class="sign" role="img" aria-label="An LED sign scrolling CheerLights Pixel in the live CheerLights color"></canvas>
+      <figcaption id="live-line" aria-live="polite">The lit LEDs follow the live CheerLights color.</figcaption>
+    </figure>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/cheerlights/cheerlights-pixel-font">Get it on GitHub</a>
+      <span class="install"><code id="pip">pip install cheerlights-pixel-font</code><button type="button" data-copy="pip">Copy</button></span>
+    </div>
+  </section>
+
+  <main>
+    <section id="try" aria-labelledby="try-h">
+      <h2 id="try-h" class="pixel">Try It</h2>
+      <p>Type anything. Emoji you type on a phone draw as the symbol they mean, so ❤️ lights up as a heart.</p>
+      <div class="tester">
+        <div class="screen"><canvas id="try-sign" role="img" aria-label="Your text in CheerLights Pixel"></canvas></div>
+        <div class="row">
+          <label class="visually-hidden" for="try-text">Text to draw</label>
+          <input id="try-text" type="text" value="Zoë's tree is red 🎄 ¡Feliz año! ✨" autocomplete="off">
+          <div class="toggle" role="group" aria-label="LED shape">
+            <button type="button" data-shape="round" aria-pressed="true">Round LEDs</button>
+            <button type="button" data-shape="square" aria-pressed="false">Square pixels</button>
+          </div>
+        </div>
+        <div class="swatches" id="try-colors" role="group" aria-label="LED color"></div>
+        <p class="missing" id="try-missing" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="demos" aria-labelledby="demos-h">
+      <h2 id="demos-h" class="pixel">Demos</h2>
+      <p>Every demo here draws the same glyphs your board or script uses, and most of them light up in the live CheerLights color.</p>
+
+      <div class="demos">
+        <figure class="demo wide">
+          <canvas id="strip" role="img" aria-label="An 8 by 32 LED panel scrolling a message"></canvas>
+          <figcaption><strong>An 8 by 32 NeoPixel panel.</strong> The <code>ScrollText</code> Arduino example scrolls a message the same way, one column at a time.</figcaption>
+        </figure>
+
+        <figure class="demo">
+          <div class="boards">
+            <canvas id="grid8" role="img" aria-label="An 8 by 8 LED grid scrolling the live color's name"></canvas>
+            <canvas id="unoR4" role="img" aria-label="The 12 by 8 red LED matrix of an Arduino UNO R4 WiFi scrolling the live color's name"></canvas>
+          </div>
+          <figcaption><strong>Small matrices.</strong> An 8 by 8 grid in MicroPython, and the 12 by 8 red matrix built into the Arduino UNO R4 WiFi, each scrolling the live color's name.</figcaption>
+        </figure>
+
+        <figure class="demo">
+          <div class="terminal" aria-label="A terminal printing CheerLights in half-block characters">
+            <p class="prompt">$ pip install cheerlights-pixel-font</p>
+            <p class="prompt">$ python -c 'import cheerlights_pixel as f; print(f.blocks("CheerLights ♥"))'</p>
+            <pre id="blocks"></pre>
+          </div>
+          <figcaption><strong>In a terminal.</strong> <code>blocks()</code> draws two pixel rows per line with half-block characters, so a message is four lines tall.</figcaption>
+        </figure>
+
+        <figure class="demo wide">
+          <canvas id="string" role="img" aria-label="A joined string of lights in the CheerLights colors"></canvas>
+          <figcaption><strong>A string of lights that joins.</strong> Set copies of the string of lights glyph (U+E002) side by side and the wire runs unbroken. A new bulb in the live color hangs on the left each time the color changes.</figcaption>
+        </figure>
+
+        <figure class="demo wide">
+          <div class="names" id="names"></div>
+          <figcaption><strong>The colors by name.</strong> Each CheerLights color as a bulb and its name, lit in that color.</figcaption>
+        </figure>
+
+        <figure class="demo wide">
+          <div class="months" id="months"></div>
+          <figcaption><strong>A symbol for every month.</strong> Snowmen, shamrocks, fireworks, and pumpkins are all in the font, ready for a seasonal sign. This month's symbol is lit.</figcaption>
+        </figure>
+
+        <figure class="demo">
+          <div class="webfonts">
+            <p class="pixel f32">Pixels at 32px ♥</p>
+            <p class="led f32">Round LEDs ♥</p>
+            <p class="pixel f16">Body text at 16px, every pixel whole.</p>
+          </div>
+          <figcaption><strong>Two web fonts.</strong> CheerLights Pixel draws square pixels and CheerLights Pixel LED draws round ones. Use either at a multiple of 8px.</figcaption>
+        </figure>
+
+        <figure class="demo">
+          <div class="emoji" id="emoji"></div>
+          <figcaption><strong>Emoji become symbols.</strong> Type one of these emoji on a phone and the font lights the symbol it means.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="use" aria-labelledby="use-h">
+      <h2 id="use-h" class="pixel">Use It</h2>
+      <p>The same hand-drawn glyphs come ready for Arduino, MicroPython, CircuitPython, Python, and the web. Pick your platform.</p>
+      <div class="tabs" role="tablist" aria-label="Platform">
+        <button type="button" role="tab" id="tab-c" aria-controls="code-c" aria-selected="true">Arduino and ESP32</button>
+        <button type="button" role="tab" id="tab-mp" aria-controls="code-mp" aria-selected="false" tabindex="-1">MicroPython</button>
+        <button type="button" role="tab" id="tab-cp" aria-controls="code-cp" aria-selected="false" tabindex="-1">CircuitPython</button>
+        <button type="button" role="tab" id="tab-py" aria-controls="code-py" aria-selected="false" tabindex="-1">Python</button>
+        <button type="button" role="tab" id="tab-web" aria-controls="code-web" aria-selected="false" tabindex="-1">Web</button>
+      </div>
+      <div class="panel" role="tabpanel" id="code-c" aria-labelledby="tab-c">
+        <p>Copy <a href="https://github.com/cheerlights/cheerlights-pixel-font/blob/main/dist/c/cheerlights_pixel.h"><code>dist/c/cheerlights_pixel.h</code></a> next to your sketch, or with PlatformIO add <code class="version-pin">lib_deps = https://github.com/cheerlights/cheerlights-pixel-font.git#v1.1.0</code>. On AVR boards the glyphs stay in flash.</p>
+        <div class="code"><button type="button" data-copy="src-c">Copy</button><pre id="src-c">// setPixel() and left come from your sketch.
+#include "cheerlights_pixel.h"
+
+for (const char* p = "Zo\xc3\xab \xe2\x99\xa5"; *p;) {  // "Zoë ♥" as UTF-8
+  cl_pixel_glyph g;
+  if (!cl_pixel_find(cl_pixel_next(&amp;p), &amp;g)) continue;
+  for (uint8_t x = 0; x &lt; g.width; x++) {
+    uint8_t column = cl_pixel_column(&amp;g, x);
+    for (int y = 0; y &lt; CL_PIXEL_ROWS; y++)
+      if (column &gt;&gt; y &amp; 1) setPixel(left + x, y);  // your display's call
+  }
+  left += g.width + 1;
+}</pre></div>
+        <p>Full sketches: <a href="https://github.com/cheerlights/cheerlights-pixel-font/blob/main/examples/arduino/ScrollText/ScrollText.ino">ScrollText</a> for an 8 by 32 NeoPixel panel and <a href="https://github.com/cheerlights/cheerlights-pixel-font/blob/main/examples/arduino/UnoR4Matrix/UnoR4Matrix.ino">UnoR4Matrix</a> for the UNO R4 WiFi.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="code-mp" aria-labelledby="tab-mp" hidden>
+        <p>Copy <a href="https://github.com/cheerlights/cheerlights-pixel-font/blob/main/dist/micropython/cheerlights_pixel.py"><code>dist/micropython/cheerlights_pixel.py</code></a> to the board.</p>
+        <div class="code"><button type="button" data-copy="src-mp">Copy</button><pre id="src-mp"># grid is your neopixel.NeoPixel object.
+import cheerlights_pixel as font
+
+for x, column in enumerate(font.columns("CheerLights ♥")):
+    for y in range(8):
+        grid[y * 8 + x] = (40, 4, 3) if column &gt;&gt; y &amp; 1 else (0, 0, 0)</pre></div>
+        <p>The full scroller for an 8 by 8 grid is <a href="https://github.com/cheerlights/cheerlights-pixel-font/blob/main/examples/micropython/scroll_matrix.py">scroll_matrix.py</a>.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="code-cp" aria-labelledby="tab-cp" hidden>
+        <p>Copy <a href="https://github.com/cheerlights/cheerlights-pixel-font/blob/main/dist/cheerlights-pixel.bdf"><code>dist/cheerlights-pixel.bdf</code></a> to the board and load it with <code>adafruit_bitmap_font</code>.</p>
+        <div class="code"><button type="button" data-copy="src-cp">Copy</button><pre id="src-cp">import board
+from adafruit_bitmap_font import bitmap_font
+from adafruit_display_text import label
+
+font = bitmap_font.load_font("/cheerlights-pixel.bdf")
+text = label.Label(font, text="CheerLights ♥ Zoë \U0001F384", color=0xFF2818, scale=3)
+text.anchor_point = (0.5, 0.5)
+text.anchored_position = (board.DISPLAY.width // 2, board.DISPLAY.height // 2)
+board.DISPLAY.root_group = text</pre></div>
+        <p>The full example is <a href="https://github.com/cheerlights/cheerlights-pixel-font/blob/main/examples/circuitpython/code.py">code.py</a>.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="code-py" aria-labelledby="tab-py" hidden>
+        <p>Install it from PyPI, then draw text in a terminal or get the pixels for any display.</p>
+        <div class="code"><button type="button" data-copy="src-py">Copy</button><pre id="src-py">import cheerlights_pixel as font
+
+print(font.blocks("CheerLights ♥"))                 # half blocks, 4 lines tall
+print(font.colored(font.dots("Hi"), (255, 40, 30)))  # one character per pixel, in color
+columns = font.columns("Hi")                         # one number per column, bit 0 the top row</pre></div>
+      </div>
+      <div class="panel" role="tabpanel" id="code-web" aria-labelledby="tab-web" hidden>
+        <p>Use the WOFF2 font at a multiple of 8 pixels so each font pixel fills whole screen pixels.</p>
+        <div class="code"><button type="button" data-copy="src-web">Copy</button><pre id="src-web" class="version-css">@font-face {
+  font-family: "CheerLights Pixel";
+  src: url("https://cdn.jsdelivr.net/gh/cheerlights/cheerlights-pixel-font@v1.1.0/dist/fonts/CheerLightsPixel-Regular.woff2") format("woff2");
+}
+.sign { font: 32px "CheerLights Pixel", monospace; -webkit-font-smoothing: none; }</pre></div>
+        <p>For round LEDs, use <code>CheerLightsPixelLED-Regular.woff2</code>, as in the <a href="https://github.com/cheerlights/cheerlights-pixel-font/blob/main/examples/web/index.html">web example</a>.</p>
+      </div>
+    </section>
+
+    <section id="glyphs" aria-labelledby="glyphs-h">
+      <h2 id="glyphs-h" class="pixel">Every Glyph</h2>
+      <p id="glyph-summary">Every glyph in the font, lit as it shows on an LED panel. Click one to add it to Try It above.</p>
+      <div class="filters">
+        <label class="visually-hidden" for="glyph-find">Find a glyph</label>
+        <input id="glyph-find" type="search" placeholder="Find by name, character, or U+" autocomplete="off">
+        <label class="check"><input type="checkbox" id="glyph-new"> <span id="glyph-new-label">Only the new glyphs</span></label>
+        <span class="count" id="glyph-count"></span>
+      </div>
+      <div id="glyph-blocks"><p class="loading">Loading the glyphs&hellip;</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="pixel string" id="footer-string" aria-hidden="true"></p>
+    <p>CheerLights Pixel <span class="font-version">1.1.0</span> is free under the <a href="https://github.com/cheerlights/cheerlights-pixel-font/blob/main/LICENSE">SIL Open Font License 1.1</a>. Get it on <a href="https://github.com/cheerlights/cheerlights-pixel-font">GitHub</a> and <a href="https://pypi.org/project/cheerlights-pixel-font/">PyPI</a>. Back to <a href="../">cheerlights.github.io</a>.</p>
+  </footer>
+
+  <script src="pixel-font.js"></script>
+</body>
+</html>
